@@ -4,7 +4,6 @@ import { SignatureRail } from "@/components/SignatureRail";
 import { dict, fill, type Lang } from "@/lib/dict";
 import { formatRM, getProducts, getSettings, type SiteProduct } from "@/lib/products";
 import {
-  APP_URL,
   CATALOG_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
@@ -551,7 +550,6 @@ export async function HomePage({ lang }: { lang: Lang }) {
               <a href={CATALOG_URL} className="hover:text-plum">{t.nav.shop}</a>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-plum">{t.contact.whatsapp}</a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-plum">Instagram</a>
-              <a href={`${APP_URL}/login`} className="hover:text-plum">{t.footer.staff}</a>
             </div>
           </div>
           <p

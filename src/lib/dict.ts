@@ -100,7 +100,6 @@ const en = {
   },
   footer: {
     tagline: "Flowers that bloom forever.",
-    staff: "Staff login",
     rights: "All rights reserved.",
   },
 };
@@ -201,7 +200,6 @@ const ms: Dict = {
   },
   footer: {
     tagline: "Bunga yang mekar selamanya.",
-    staff: "Log masuk staf",
     rights: "Hak cipta terpelihara.",
   },
 };
