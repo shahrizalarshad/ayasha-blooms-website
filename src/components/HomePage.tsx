@@ -11,17 +11,23 @@ import {
   whatsappLink,
 } from "@/lib/site";
 
-function Mark({ className = "size-8" }: { className?: string }) {
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+function Bloom({ className = "size-6" }: { className?: string }) {
+  // Line-drawn single flower, echoing the catalogue's tab icon.
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/logo-mark.svg" alt="" aria-hidden="true" className={className} />
+    <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" strokeWidth="1.1" className={className} aria-hidden="true">
+      <path d="M12 3c2.6 1.6 3.8 4 3.2 6.6-.5 2-1.8 3.2-3.2 3.6-1.4-.4-2.7-1.6-3.2-3.6C8.2 7 9.4 4.6 12 3Z" />
+      <path d="M8.8 9.6C6.6 9 5 10 4.8 11.8c2 .9 4.4.9 6.4.3M15.2 9.6c2.2-.6 3.8.4 4 2.2-2 .9-4.4.9-6.4.3" />
+      <path d="M12 13.2V30M12 22c-2.4-2.6-5-3-6.6-2.2 1.4 2.2 4 3 6.6 2.2Zm0-2c2-2.2 4.4-2.6 5.8-1.8-1.2 1.9-3.6 2.6-5.8 1.8Z" />
+    </svg>
   );
 }
 
 function Arrow() {
   return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4" aria-hidden="true">
-      <path d="M4 10h12m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="1.3" className="h-3 w-6" aria-hidden="true">
+      <path d="M0 6h22m-5-5 5 5-5 5" />
     </svg>
   );
 }
@@ -36,7 +42,7 @@ function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
 
 function InstagramIcon({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -44,47 +50,48 @@ function InstagramIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
-function ProductCard({ p, viewLabel, fromLabel }: { p: SiteProduct; viewLabel: string; fromLabel: string }) {
+/** Photo with the catalogue's signature rose block behind it. */
+function FramedPhoto({
+  src,
+  alt,
+  sizes,
+  priority,
+  className = "",
+  blockSide = "left",
+}: {
+  src: string | null;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+  blockSide?: "left" | "right";
+}) {
   return (
-    <a
-      href={`${CATALOG_URL}/${p.slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/10"
-    >
-      <div className="relative aspect-[4/5] overflow-hidden bg-cream">
-        {p.imageUrl ? (
-          <Image
-            src={p.imageUrl}
-            alt={p.name}
-            fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.03]"
-          />
+    <div className={`relative ${className}`}>
+      <div
+        aria-hidden="true"
+        className={`absolute -top-5 h-16 w-2/3 bg-rose/80 sm:-top-7 sm:h-24 ${blockSide === "left" ? "left-6" : "right-6"}`}
+      />
+      <div className="frame relative aspect-[4/5] overflow-hidden bg-blush-deep">
+        {src ? (
+          <Image src={src} alt={alt} fill priority={priority} sizes={sizes} className="object-cover" />
         ) : (
-          <div className="grid h-full place-items-center">
-            <Mark className="size-16 opacity-40" />
+          <div className="grid h-full place-items-center text-plum/40">
+            <Bloom className="h-16 w-12" />
           </div>
         )}
-        {p.category ? (
-          <span className="absolute top-3 left-3 rounded-full bg-surface/90 px-3 py-1 text-[11px] font-medium tracking-wide text-muted uppercase backdrop-blur">
-            {p.category}
-          </span>
-        ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-2xl leading-tight font-semibold">{p.name}</h3>
-          <p className="shrink-0 text-[15px] font-medium text-brand">
-            {p.priceFrom ? <span className="mr-1 text-xs font-normal text-faint">{fromLabel}</span> : null}
-            {formatRM(p.price)}
-          </p>
-        </div>
-        {p.summary ? <p className="line-clamp-3 text-sm leading-relaxed text-muted">{p.summary}</p> : null}
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-brand">
-          {viewLabel}
-          <Arrow />
-        </span>
-      </div>
-    </a>
+    </div>
+  );
+}
+
+function SectionHead({ eyebrow, title, align = "left" }: { eyebrow: string; title: string; align?: "left" | "center" }) {
+  return (
+    <div className={align === "center" ? "text-center" : ""}>
+      <p className="label text-muted">{eyebrow}</p>
+      <span aria-hidden="true" className={`mt-3 block h-px w-8 bg-plum/40 ${align === "center" ? "mx-auto" : ""}`} />
+      <h2 className="display mt-5 text-[2.5rem] leading-[1.02] text-plum sm:text-6xl">{title}</h2>
+    </div>
   );
 }
 
@@ -92,77 +99,106 @@ export async function HomePage({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const [products, settings] = await Promise.all([getProducts(), getSettings()]);
   const vars = { n: settings.leadDays, p: settings.depositPercent };
-  const minPrice = products.length ? Math.min(...products.map((p) => p.price)) : 100;
-  const heroImages = products.filter((p) => p.imageUrl).slice(0, 3);
   const wa = whatsappLink(t.contact.waMessage);
   const home = lang === "ms" ? "/ms" : "/";
+  const withImg = products.filter((p) => p.imageUrl);
+  const pick = (slug: string) => withImg.find((p) => p.slug === slug) ?? null;
+  const heroProduct = pick("wild-flower-bouquet") ?? withImg[0] ?? null;
+  const storyProduct = pick("petite-flower-box") ?? withImg[1] ?? null;
+
+  // One tile per category, in catalogue order.
+  const categories: { id: string | null; name: string; cover: SiteProduct | null; minPrice: number }[] = [];
+  for (const p of products) {
+    let c = categories.find((x) => x.id === p.categoryId);
+    if (!c) {
+      c = { id: p.categoryId, name: p.category ?? "", cover: null, minPrice: p.price };
+      categories.push(c);
+    }
+    if (!c.cover && p.imageUrl) c.cover = p;
+    c.minPrice = Math.min(c.minPrice, p.price);
+  }
+  const collectionTiles = t.collections.items.map((item, i) => {
+    const cat = categories[i];
+    const cover = i === 0 ? (pick("pink-bouquet") ?? cat?.cover) : (pick("wild-flower-box") ?? cat?.cover);
+    return {
+      ...item,
+      href: cat?.id ? `${CATALOG_URL}?category=${cat.id}` : CATALOG_URL,
+      cover: cover ?? null,
+      minPrice: cat?.minPrice ?? null,
+    };
+  });
 
   const navLinks = [
-    { href: "#collection", label: t.nav.collection },
-    { href: "#how", label: t.nav.how },
+    { href: "#story", label: t.nav.story },
+    { href: "#craft", label: t.nav.craft },
+    { href: "#collections", label: t.nav.collections },
     { href: "#studio", label: t.nav.studio },
-    { href: "#faq", label: t.nav.faq },
-    { href: "#contact", label: t.nav.contact },
+    { href: "#visit", label: t.nav.visit },
   ];
 
-  const LangSwitch = ({ className = "" }: { className?: string }) => (
-    <nav aria-label={t.nav.langLabel} className={`flex items-center rounded-full border border-line bg-surface p-0.5 text-xs font-medium ${className}`}>
-      {(["en", "ms"] as const).map((l) => (
-        <a
-          key={l}
-          href={l === "ms" ? "/ms" : "/"}
-          hrefLang={l}
-          aria-current={l === lang ? "page" : undefined}
-          className={`rounded-full px-2.5 py-1 ${l === lang ? "bg-brand text-white" : "text-muted hover:text-ink"}`}
-        >
-          {l === "ms" ? "BM" : "EN"}
-        </a>
+  const langSwitch = (
+    <nav aria-label={t.nav.langLabel} className="label flex items-center gap-2 text-[10px]">
+      {(["en", "ms"] as const).map((l, i) => (
+        <span key={l} className="flex items-center gap-2">
+          {i > 0 ? <span aria-hidden="true" className="text-muted/50">/</span> : null}
+          <a
+            href={l === "ms" ? "/ms" : "/"}
+            hrefLang={l}
+            aria-current={l === lang ? "page" : undefined}
+            className={l === lang ? "text-plum underline underline-offset-4" : "text-muted hover:text-plum"}
+          >
+            {l === "ms" ? "BM" : "EN"}
+          </a>
+        </span>
       ))}
     </nav>
   );
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white">
+      <a href="#main" className="label sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-plum focus:px-4 focus:py-3 focus:text-blush">
         {t.nav.skip}
       </a>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
-        <div className="container-x flex h-16 items-center justify-between gap-4">
-          <a href={home} className="flex items-center gap-2.5" aria-label="Ayasha Blooms">
-            <Mark />
-            <span className="font-serif text-[1.45rem] leading-none font-semibold tracking-tight text-brand">Ayasha Blooms</span>
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-blush/90 backdrop-blur-md">
+        <div className="wrap flex h-16 items-center justify-between gap-6 sm:h-20">
+          <a href={home} className="flex flex-col leading-none" aria-label="Ayasha Blooms">
+            <span className="display text-[1.6rem] tracking-[0.18em] text-plum uppercase sm:text-[1.8rem]">Ayasha</span>
+            <span className="label mt-0.5 text-[9px] tracking-[0.5em] text-muted">Blooms</span>
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-muted lg:flex">
+          <nav aria-label="Main" className="label hidden items-center gap-7 text-[10.5px] text-ink lg:flex">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="transition hover:text-brand">
+              <a key={l.href} href={l.href} className="transition hover:text-plum">
                 {l.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2.5">
-            <LangSwitch />
-            <a href={CATALOG_URL} className="btn hidden h-10 px-5 text-sm sm:inline-flex">
-              {t.nav.order}
+          <div className="flex items-center gap-4">
+            {langSwitch}
+            <a href={CATALOG_URL} className="btn-plum hidden h-10 px-5 text-[10px] sm:inline-flex">
+              {t.nav.shop}
             </a>
             <details className="group relative lg:hidden">
-              <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-line bg-surface [&::-webkit-details-marker]:hidden" aria-label="Menu">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5 group-open:hidden" aria-hidden="true">
-                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              <summary
+                aria-label={t.nav.menu}
+                className="grid size-10 cursor-pointer list-none place-items-center border border-plum/30 text-plum [&::-webkit-details-marker]:hidden"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className="size-5 group-open:hidden" aria-hidden="true">
+                  <path d="M4 8h16M4 16h16" />
                 </svg>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden size-5 group-open:block" aria-hidden="true">
-                  <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className="hidden size-5 group-open:block" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" />
                 </svg>
               </summary>
-              <div className="absolute top-12 right-0 w-56 rounded-2xl border border-line bg-surface p-2 shadow-xl shadow-ink/5">
+              <div className="absolute top-12 right-0 w-60 border border-line bg-paper p-3 shadow-xl shadow-plum/10">
                 {navLinks.map((l) => (
-                  <a key={l.href} href={l.href} className="block rounded-xl px-3 py-2.5 text-[15px] hover:bg-brand-soft">
+                  <a key={l.href} href={l.href} className="label block px-3 py-3 text-ink hover:text-plum">
                     {l.label}
                   </a>
                 ))}
-                <a href={CATALOG_URL} className="btn mt-2 h-11 w-full text-sm">
-                  {t.nav.order}
+                <a href={CATALOG_URL} className="btn-plum mt-2 w-full">
+                  {t.nav.shop}
                 </a>
               </div>
             </details>
@@ -173,134 +209,182 @@ export async function HomePage({ lang }: { lang: Lang }) {
       <main id="main">
         {/* Hero */}
         <section className="relative overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-32 size-[34rem] rounded-full bg-brand-soft blur-3xl" />
-          <div className="container-x relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
-            <div>
-              <p className="eyebrow">{t.hero.eyebrow}</p>
-              <h1 className="mt-4 font-serif text-[3.4rem] leading-[0.95] font-semibold tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
-                {t.hero.title}
+          <div className="wrap grid items-center gap-14 pt-12 pb-20 sm:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:py-16">
+            <div className="relative z-10">
+              <p className="label text-muted">{t.hero.kicker}</p>
+              <h1 className="display mt-6 text-[4.6rem] leading-[0.86] text-plum sm:text-[7rem] lg:text-[8.6rem]">
+                {t.hero.line1}
+                <br />
+                <em className="font-normal text-rose">{t.hero.line2}</em>
               </h1>
-              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">{t.hero.lead}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={CATALOG_URL} className="btn">
+              <p className="mt-8 max-w-md text-[1.15rem] leading-relaxed text-ink/85">{t.hero.lead}</p>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <a href={CATALOG_URL} className="btn-plum">
                   {t.hero.primary}
                   <Arrow />
                 </a>
-                <a href={wa} className="btn-ghost" target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
+                <a href={STUDIO_URL} className="btn-line">
                   {t.hero.secondary}
                 </a>
               </div>
-              <dl className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-line border-y border-line py-4 text-center">
-                <div className="px-2">
-                  <dt className="text-[11px] tracking-[0.12em] text-faint uppercase">{t.hero.fact1}</dt>
-                  <dd className="mt-1 font-serif text-xl font-semibold text-brand sm:text-2xl">{formatRM(minPrice)}</dd>
-                </div>
-                <div className="px-2">
-                  <dt className="text-[11px] tracking-[0.12em] text-faint uppercase">{t.hero.fact2}</dt>
-                  <dd className="mt-1 font-serif text-xl font-semibold text-brand sm:text-2xl">{fill(t.hero.fact2Value, vars)}</dd>
-                </div>
-                <div className="px-2">
-                  <dt className="text-[11px] tracking-[0.12em] text-faint uppercase">{t.hero.fact3}</dt>
-                  <dd className="mt-1.5 text-sm font-medium text-ink">{t.hero.fact3Value}</dd>
-                </div>
-              </dl>
             </div>
 
-            {/* Arched photo trio */}
-            <div className="relative mx-auto grid w-full max-w-md grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
-              {heroImages.length >= 3 ? (
-                <>
-                  <div className="relative row-span-2 aspect-[3/5] overflow-hidden rounded-t-full rounded-b-3xl border-4 border-surface bg-cream shadow-xl shadow-brand/10">
-                    <Image src={heroImages[0].imageUrl!} alt={heroImages[0].name} fill priority sizes="(min-width:1024px) 22vw, 45vw" className="object-cover" />
-                  </div>
-                  <div className="relative aspect-square overflow-hidden rounded-3xl border-4 border-surface bg-cream shadow-lg shadow-brand/10">
-                    <Image src={heroImages[1].imageUrl!} alt={heroImages[1].name} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-cover" />
-                  </div>
-                  <div className="relative aspect-square overflow-hidden rounded-3xl rounded-br-[4rem] border-4 border-surface bg-cream shadow-lg shadow-brand/10">
-                    <Image src={heroImages[2].imageUrl!} alt={heroImages[2].name} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-cover" />
-                  </div>
-                </>
-              ) : (
-                <div className="col-span-2 grid aspect-[4/5] place-items-center rounded-t-full rounded-b-3xl bg-brand-soft">
-                  <Mark className="size-28" />
-                </div>
-              )}
-              <div className="absolute -bottom-4 -left-2 flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-sage shadow-md sm:-left-6">
-                <span className="size-2 rounded-full bg-sage" aria-hidden="true" />
-                {t.why.items[0].title}
+            <div className="relative mx-auto w-full max-w-[22rem] pr-14 sm:max-w-sm lg:mr-0 lg:max-w-md">
+              <FramedPhoto
+                src={heroProduct?.imageUrl ?? null}
+                alt={heroProduct?.name ?? "Ayasha Blooms"}
+                sizes="(min-width:1024px) 26rem, 80vw"
+                priority
+              />
+              {/* Vertical plum tab */}
+              <div className="frame absolute top-10 right-0 bottom-10 flex w-12 flex-col items-center justify-between border-0 bg-plum py-6 text-blush sm:w-14">
+                <span className="display text-lg tracking-[0.35em] uppercase [writing-mode:vertical-rl]">{t.hero.tab}</span>
+                <Bloom className="h-7 w-5 text-blush/80" />
               </div>
+              <p className="label absolute -bottom-10 left-0 text-[10px] text-muted">
+                — {t.hero.note}
+                {heroProduct ? <span className="text-plum"> · {heroProduct.name}</span> : null}
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Why */}
-        <section className="border-y border-line bg-surface">
-          <div className="container-x py-14 sm:py-20">
-            <p className="eyebrow">{t.why.eyebrow}</p>
-            <h2 className="h2 mt-3 max-w-2xl">{t.why.title}</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {t.why.items.map((item, i) => (
-                <div key={item.title} className="rounded-3xl bg-canvas p-6">
-                  <span className="font-serif text-4xl font-semibold text-brand/30">0{i + 1}</span>
-                  <h3 className="mt-3 text-lg font-medium">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{item.body}</p>
+        {/* Marquee */}
+        <div className="overflow-hidden border-y border-plum/20 bg-plum py-4 text-blush" aria-hidden="true">
+          <div className="marquee-track flex w-max">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex shrink-0 items-center">
+                {[...t.marquee, ...t.marquee].map((m, i) => (
+                  <span key={`${k}-${i}`} className="display flex items-center gap-8 px-8 text-2xl italic sm:text-3xl">
+                    {m}
+                    <Bloom className="h-6 w-4 not-italic text-rose-soft" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Story */}
+        <section id="story" className="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
+          <FramedPhoto
+            src={storyProduct?.imageUrl ?? null}
+            alt={storyProduct?.name ?? "Ayasha Blooms"}
+            sizes="(min-width:1024px) 26rem, 80vw"
+            blockSide="right"
+            className="reveal mx-auto w-full max-w-sm"
+          />
+          <div className="reveal">
+            <p className="label text-muted">{t.story.eyebrow}</p>
+            <span aria-hidden="true" className="mt-3 block h-px w-8 bg-plum/40" />
+            <blockquote className="display mt-8 text-[2rem] leading-[1.15] text-plum sm:text-[2.7rem]">
+              <span aria-hidden="true" className="mr-1 text-rose">“</span>
+              {t.story.quote}
+              <span aria-hidden="true" className="text-rose">”</span>
+            </blockquote>
+            <p className="mt-8 max-w-xl text-[1.1rem] leading-relaxed text-ink/80">{t.story.body}</p>
+            <p className="label mt-8 text-plum">— {t.story.sign}</p>
+          </div>
+        </section>
+
+        {/* Craft */}
+        <section id="craft" className="border-y border-line bg-paper">
+          <div className="wrap py-24 sm:py-32">
+            <SectionHead eyebrow={t.craft.eyebrow} title={t.craft.title} />
+            <ol className="mt-16 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+              {t.craft.steps.map((s, i) => (
+                <li key={s.title} className="reveal bg-paper p-8">
+                  <span className="label text-rose">No. 0{i + 1}</span>
+                  <h3 className="display mt-6 text-4xl text-plum">{s.title}</h3>
+                  <p className="mt-4 leading-relaxed text-ink/75">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Collections */}
+        <section id="collections" className="wrap py-24 sm:py-32">
+          <SectionHead eyebrow={t.collections.eyebrow} title={t.collections.title} />
+          <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-10">
+            {collectionTiles.map((c, i) => (
+              <a key={c.name} href={c.href} className={`reveal group block ${i === 1 ? "md:mt-24" : ""}`}>
+                <div className="frame relative aspect-[4/5] overflow-hidden bg-blush-deep">
+                  {c.cover?.imageUrl ? (
+                    <Image
+                      src={c.cover.imageUrl}
+                      alt={c.cover.name}
+                      fill
+                      sizes="(min-width:768px) 45vw, 92vw"
+                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                    />
+                  ) : null}
+                  <span className="label absolute top-0 left-0 bg-plum px-4 py-2.5 text-[10px] text-blush">{c.no}</span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Collection */}
-        <section id="collection" className="container-x py-16 sm:py-24">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="eyebrow">{t.collection.eyebrow}</p>
-              <h2 className="h2 mt-3">{t.collection.title}</h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{t.collection.lead}</p>
-            </div>
-            <a href={CATALOG_URL} className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-brand hover:underline">
-              {t.collection.all}
-              <Arrow />
-            </a>
-          </div>
-          {products.length ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((p) => (
-                <ProductCard key={p.slug} p={p} viewLabel={t.collection.view} fromLabel={t.collection.from} />
-              ))}
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-64 flex-col justify-end rounded-3xl border border-dashed border-brand/30 bg-brand-soft/50 p-6 transition hover:bg-brand-soft"
-              >
-                <Mark className="mb-auto size-12" />
-                <h3 className="mt-6 font-serif text-2xl font-semibold">{t.collection.customTitle}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{t.collection.customBody}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
-                  <WhatsAppIcon className="size-4" />
-                  {t.hero.secondary}
-                </span>
+                <div className="mt-7 flex items-end justify-between gap-4 border-b border-line pb-5">
+                  <div>
+                    <h3 className="display text-5xl text-plum uppercase sm:text-6xl">{c.name}</h3>
+                    <p className="mt-2 text-[1.05rem] text-muted">{c.body}</p>
+                  </div>
+                  <span className="label flex shrink-0 items-center gap-3 text-plum transition group-hover:gap-5">
+                    {c.minPrice !== null ? (
+                      <span className="hidden text-muted sm:inline">
+                        {t.collections.from} {formatRM(c.minPrice)}
+                      </span>
+                    ) : null}
+                    <Arrow />
+                  </span>
+                </div>
               </a>
+            ))}
+          </div>
+
+          {withImg.length ? (
+            <div className="mt-24">
+              <div className="flex items-end justify-between gap-4">
+                <p className="label text-muted">{t.collections.signature}</p>
+                <a href={CATALOG_URL} className="label flex items-center gap-3 text-plum hover:gap-5 transition-all">
+                  {t.collections.viewAll}
+                  <Arrow />
+                </a>
+              </div>
+              <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 sm:-mx-8 sm:px-8 [scrollbar-width:thin]">
+                {withImg.map((p, i) => (
+                  <li key={p.slug} className="w-56 shrink-0 snap-start sm:w-64">
+                    <a href={`${CATALOG_URL}/${p.slug}`} className="group block">
+                      <div className="relative aspect-[4/5] overflow-hidden bg-blush-deep">
+                        <Image
+                          src={p.imageUrl!}
+                          alt={p.name}
+                          fill
+                          sizes="16rem"
+                          className="object-cover transition duration-700 group-hover:scale-[1.05]"
+                        />
+                      </div>
+                      <p className="label mt-4 text-[10px] text-muted">No. {ROMAN[i] ?? i + 1}</p>
+                      <p className="display mt-1 text-2xl text-plum">{p.name}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ) : (
-            <p className="mt-10 rounded-3xl border border-dashed border-line p-8 text-center text-muted">{t.collection.empty}</p>
-          )}
+          ) : null}
         </section>
 
-        {/* 3D Studio */}
-        <section id="studio" className="container-x pb-16 sm:pb-24">
-          <div className="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="absolute -right-16 -bottom-24 size-80 rounded-full bg-white/10" />
-            <div aria-hidden="true" className="absolute top-8 right-10 hidden opacity-25 sm:block">
-              <Mark className="size-40 brightness-0 invert" />
+        {/* Studio */}
+        <section id="studio" className="relative overflow-hidden bg-plum text-blush">
+          <div aria-hidden="true" className="display pointer-events-none absolute -right-6 -bottom-16 text-[16rem] leading-none text-blush/[0.06] select-none sm:text-[22rem]">
+            3D
+          </div>
+          <div className="wrap relative grid gap-10 py-24 sm:py-32 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <div>
+              <p className="label text-rose-soft">{t.studio.eyebrow}</p>
+              <span aria-hidden="true" className="mt-3 block h-px w-8 bg-rose-soft/50" />
+              <h2 className="display mt-6 text-[2.7rem] leading-[1.02] sm:text-7xl">{t.studio.title}</h2>
             </div>
-            <div className="relative max-w-xl">
-              <p className="text-xs font-medium tracking-[0.16em] text-white/75 uppercase">{t.studio.eyebrow}</p>
-              <h2 className="mt-3 font-serif text-[2.1rem] leading-[1.08] font-semibold sm:text-5xl">{t.studio.title}</h2>
-              <p className="mt-4 text-[16px] leading-relaxed text-white/85">{t.studio.body}</p>
-              <a href={STUDIO_URL} className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-brand transition hover:bg-brand-soft">
+            <div>
+              <p className="text-[1.15rem] leading-relaxed text-blush/85">{t.studio.body}</p>
+              <a href={STUDIO_URL} className="label mt-8 inline-flex h-12 items-center gap-3 bg-blush px-7 text-plum transition hover:bg-paper">
                 {t.studio.cta}
                 <Arrow />
               </a>
@@ -308,128 +392,120 @@ export async function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* How to order */}
-        <section id="how" className="border-y border-line bg-cream/60">
-          <div className="container-x py-16 sm:py-24">
-            <p className="eyebrow">{t.how.eyebrow}</p>
-            <h2 className="h2 mt-3">{t.how.title}</h2>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {t.how.steps.map((s, i) => (
-                <li key={s.title} className="rounded-3xl border border-line bg-surface p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-brand-soft font-serif text-xl font-semibold text-brand">{i + 1}</span>
-                  <h3 className="mt-4 text-lg font-medium">{fill(s.title, vars)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{fill(s.body, vars)}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-sm text-muted">{t.how.track}</p>
-          </div>
-        </section>
-
         {/* Occasions */}
-        <section className="container-x py-14 sm:py-20 text-center">
-          <h2 className="font-serif text-3xl font-semibold sm:text-4xl">{t.occasions.title}</h2>
-          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
-            {t.occasions.items.map((o) => (
-              <li key={o} className="rounded-full border border-brand/20 bg-surface px-4 py-2 text-sm text-ink">
-                {o}
+        <section className="wrap py-24 text-center sm:py-28">
+          <p className="label text-muted">{t.occasions.eyebrow}</p>
+          <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap items-baseline justify-center gap-x-3 gap-y-2">
+            {t.occasions.items.map((o, i) => (
+              <li key={o} className="display flex items-baseline gap-3 text-[2rem] text-plum sm:text-5xl">
+                <span className={i % 2 ? "italic text-rose" : ""}>{o}</span>
+                {i < t.occasions.items.length - 1 ? (
+                  <span aria-hidden="true" className="text-xl text-rose/60">·</span>
+                ) : null}
               </li>
             ))}
           </ul>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="border-t border-line bg-surface">
-          <div className="container-x grid gap-10 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="eyebrow">{t.faq.eyebrow}</p>
-              <h2 className="h2 mt-3">{t.faq.title}</h2>
-            </div>
-            <div className="divide-y divide-line border-y border-line">
-              {t.faq.items.map((f) => (
-                <details key={f.q} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-soft text-brand transition group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-3 pr-10 text-[15px] leading-relaxed text-muted">{fill(f.a, vars)}</p>
-                </details>
+        {/* Order & pickup */}
+        <section id="visit" className="border-t border-line bg-paper">
+          <div className="wrap py-24 sm:py-32">
+            <SectionHead eyebrow={t.visit.eyebrow} title={t.visit.title} />
+            <dl className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {t.visit.facts.map((f) => (
+                <div key={f.label} className="reveal border-t border-plum/30 pt-6">
+                  <dt className="label text-muted">{f.label}</dt>
+                  <dd className="display mt-3 text-3xl text-plum">{fill(f.value, vars)}</dd>
+                  <dd className="mt-3 leading-relaxed text-ink/75">{f.body}</dd>
+                </div>
               ))}
+            </dl>
+
+            <div className="mt-20 grid gap-8 lg:grid-cols-[0.6fr_1.4fr]">
+              <p className="display text-4xl text-plum">{t.visit.faqTitle}</p>
+              <div className="border-t border-line">
+                {t.visit.faq.map((f) => (
+                  <details key={f.q} className="group border-b border-line py-6">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[1.2rem] text-ink [&::-webkit-details-marker]:hidden">
+                      {f.q}
+                      <span aria-hidden="true" className="display text-3xl leading-none text-plum transition group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="mt-4 max-w-2xl leading-relaxed text-ink/75">{fill(f.a, vars)}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="container-x py-16 sm:py-24">
-          <div className="grid gap-8 rounded-[2rem] border border-line bg-surface p-6 sm:p-12 lg:grid-cols-2 lg:items-center">
+        <section id="contact" className="wrap py-24 sm:py-32">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow">{t.contact.eyebrow}</p>
-              <h2 className="h2 mt-3">{t.contact.title}</h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{t.contact.body}</p>
+              <p className="label text-muted">{t.contact.eyebrow}</p>
+              <span aria-hidden="true" className="mt-3 block h-px w-8 bg-plum/40" />
+              <h2 className="display mt-6 text-[2.8rem] leading-[1] text-plum sm:text-7xl">{t.contact.title}</h2>
+              <p className="mt-6 max-w-lg text-[1.1rem] leading-relaxed text-ink/80">{t.contact.body}</p>
             </div>
-            <ul className="grid gap-3">
+            <ul className="grid gap-4">
               <li>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-brand/40 hover:bg-brand-soft/40">
-                  <span className="grid size-11 place-items-center rounded-full bg-sage-soft text-sage"><WhatsAppIcon /></span>
-                  <span>
-                    <span className="block text-xs tracking-wide text-faint uppercase">{t.contact.whatsapp}</span>
-                    <span className="font-medium">{WHATSAPP_DISPLAY}</span>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border border-plum/30 p-5 transition hover:bg-plum hover:text-blush">
+                  <span className="flex items-center gap-4">
+                    <WhatsAppIcon className="size-6 text-plum group-hover:text-blush" />
+                    <span>
+                      <span className="label block text-[10px] text-muted group-hover:text-blush/70">{t.contact.whatsapp}</span>
+                      <span className="display text-2xl">{WHATSAPP_DISPLAY}</span>
+                    </span>
                   </span>
+                  <Arrow />
                 </a>
               </li>
               <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-brand/40 hover:bg-brand-soft/40">
-                  <span className="grid size-11 place-items-center rounded-full bg-brand-soft text-brand"><InstagramIcon /></span>
-                  <span>
-                    <span className="block text-xs tracking-wide text-faint uppercase">{t.contact.instagram}</span>
-                    <span className="font-medium">@{INSTAGRAM_HANDLE}</span>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border border-plum/30 p-5 transition hover:bg-plum hover:text-blush">
+                  <span className="flex items-center gap-4">
+                    <InstagramIcon className="size-6 text-plum group-hover:text-blush" />
+                    <span>
+                      <span className="label block text-[10px] text-muted group-hover:text-blush/70">{t.contact.instagram}</span>
+                      <span className="display text-2xl">@{INSTAGRAM_HANDLE}</span>
+                    </span>
                   </span>
+                  <Arrow />
                 </a>
-              </li>
-              <li className="flex items-center gap-4 rounded-2xl border border-line p-4">
-                <span className="grid size-11 place-items-center rounded-full bg-cream text-brand">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5" aria-hidden="true">
-                    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
-                    <circle cx="12" cy="9.5" r="2.5" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block text-xs tracking-wide text-faint uppercase">{t.contact.location}</span>
-                  <span className="font-medium">{t.contact.locationValue}</span>
-                </span>
               </li>
             </ul>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line bg-cream/60">
-        <div className="container-x flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <Mark className="size-9" />
-            <div>
-              <p className="font-serif text-xl font-semibold text-brand">Ayasha Blooms</p>
-              <p className="text-sm text-muted">{t.footer.tagline}</p>
+      <footer className="overflow-hidden border-t border-line bg-blush-deep/60">
+        <div className="wrap pt-14 pb-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="display text-2xl text-plum italic">{t.footer.tagline}</p>
+            <div className="label flex flex-wrap gap-x-6 gap-y-2 text-[10px] text-muted">
+              <a href={CATALOG_URL} className="hover:text-plum">{t.nav.shop}</a>
+              <a href={STUDIO_URL} className="hover:text-plum">{t.nav.studio}</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-plum">Instagram</a>
+              <a href={`${APP_URL}/login`} className="hover:text-plum">{t.footer.staff}</a>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-            <a href={CATALOG_URL} className="hover:text-brand">{t.nav.collection}</a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand">Instagram</a>
-            <a href={`${APP_URL}/login`} className="hover:text-brand">{t.footer.staff}</a>
-            <span className="text-faint">© {new Date().getFullYear()} Ayasha Blooms. {t.footer.rights}</span>
-          </div>
+          <p aria-hidden="true" className="display mt-10 text-center text-[22vw] leading-[0.8] tracking-[0.04em] text-plum/90 uppercase select-none lg:text-[15rem]">
+            Ayasha
+          </p>
+          <p className="label mt-6 text-center text-[10px] text-muted">
+            © {new Date().getFullYear()} Ayasha Blooms · Bangi, Selangor · {t.footer.rights}
+          </p>
         </div>
       </footer>
 
-      {/* Floating WhatsApp on mobile */}
+      {/* Floating WhatsApp on phones */}
       <a
         href={wa}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t.hero.secondary}
-        className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-sage text-white shadow-lg shadow-sage/30 sm:hidden"
+        aria-label={t.contact.whatsapp}
+        className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-plum text-blush shadow-lg shadow-plum/30 sm:hidden"
       >
         <WhatsAppIcon className="size-7" />
       </a>

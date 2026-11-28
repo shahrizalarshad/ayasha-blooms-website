@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { dict, type Lang } from "./dict";
 import { SITE_URL } from "./site";
 
-export const viewport: Viewport = { themeColor: "#faf7f4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f4e6dc", width: "device-width", initialScale: 1 };
 
 export function buildMetadata(lang: Lang): Metadata {
   const t = dict[lang].meta;

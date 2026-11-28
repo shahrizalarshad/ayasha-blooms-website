@@ -1,23 +1,21 @@
 @import "tailwindcss";
 
-/* Ayasha Blooms brand tokens (shared with app.ayashablooms.com) */
+/* Ayasha Blooms brand tokens, taken from the original catalogue */
 @theme {
-  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), "Times New Roman", Georgia, serif;
+  --font-body: var(--font-garamond), Georgia, serif;
 
-  --color-brand: #7d0a4f;
-  --color-brand-dark: #620a3f;
-  --color-brand-soft: #f6e7ef;
-  --color-blush: #ead2dc;
-  --color-sage: #2b5944;
-  --color-sage-soft: #e8f1ec;
-  --color-canvas: #faf7f4;
-  --color-cream: #f4ece4;
-  --color-surface: #ffffff;
-  --color-line: #ebe4de;
-  --color-ink: #1f1a1d;
-  --color-muted: #5f5459;
-  --color-faint: #756a6f;
+  --color-blush: #f4e6dc;
+  --color-blush-deep: #ecd8cb;
+  --color-paper: #faf3ee;
+  --color-plum: #7b2341;
+  --color-plum-dark: #5e1931;
+  --color-rose: #c77d8e;
+  --color-rose-soft: #e8c3cb;
+  --color-ink: #3b2128;
+  --color-muted: #7c5c63;
+  --color-line: #e2c9be;
 }
 
 @layer base {
@@ -32,31 +30,63 @@
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-plum);
     outline-offset: 3px;
-    border-radius: 6px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }
 
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
 @layer components {
-  .btn {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-white shadow-sm shadow-brand/25 transition hover:bg-brand-dark active:scale-[0.98];
+  .btn-plum {
+    @apply label inline-flex h-12 items-center justify-center gap-3 bg-plum px-7 text-blush transition hover:bg-plum-dark;
   }
-  .btn-ghost {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-brand/25 bg-surface/70 px-6 text-[15px] font-medium text-brand transition hover:border-brand/50 hover:bg-surface active:scale-[0.98];
+  .btn-line {
+    @apply label inline-flex h-12 items-center justify-center gap-3 border border-plum/50 px-7 text-plum transition hover:border-plum hover:bg-plum hover:text-blush;
   }
-  .eyebrow {
-    @apply text-xs font-medium tracking-[0.16em] text-brand uppercase;
+  .frame {
+    @apply border-[6px] border-paper shadow-[0_24px_50px_-20px_rgba(123,35,65,0.35)];
   }
-  .h2 {
-    @apply font-serif text-[2.1rem] leading-[1.08] font-semibold text-ink sm:text-5xl;
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
   }
-  .container-x {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Marquee band */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+/* Gentle reveal on scroll where supported */
+@supports (animation-timeline: view()) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
   }
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .reveal { animation: none !important; }
 }

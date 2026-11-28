@@ -13,6 +13,7 @@ export type SiteProduct = {
   summary: string;
   imageUrl: string | null;
   category: string | null;
+  categoryId: string | null;
 };
 
 export type SiteSettings = { leadDays: number; depositPercent: number; acceptingOrders: boolean };
@@ -27,7 +28,7 @@ type ProductRow = {
   price_from: boolean;
   description: string | null;
   image_path: string | null;
-  product_categories: { name: string } | null;
+  product_categories: { id: string; name: string } | null;
 };
 
 function env() {
@@ -65,7 +66,7 @@ async function rest<T>(path: string): Promise<T | null> {
 export async function getProducts(): Promise<SiteProduct[]> {
   const cfg = env();
   const rows = await rest<ProductRow[]>(
-    "products?select=slug,name,price,price_from,description,image_path,product_categories(name)&active=eq.true&order=sort.asc,name.asc",
+    "products?select=slug,name,price,price_from,description,image_path,product_categories(id,name)&active=eq.true&order=sort.asc,name.asc",
   );
   if (!rows || !cfg) return [];
   return rows.map((r) => ({
@@ -76,6 +77,7 @@ export async function getProducts(): Promise<SiteProduct[]> {
     summary: summarize(r.description),
     imageUrl: imageUrl(cfg.url, r.image_path),
     category: r.product_categories?.name ?? null,
+    categoryId: r.product_categories?.id ?? null,
   }));
 }
 
