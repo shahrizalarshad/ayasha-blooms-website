@@ -1,7 +1,6 @@
 /** Fixed business facts shared by every page. */
 export const APP_URL = "https://app.ayashablooms.com";
 export const CATALOG_URL = `${APP_URL}/catalog`;
-export const STUDIO_URL = `${APP_URL}/catalog/builder`;
 export const SITE_URL = "https://ayashablooms.com";
 
 export const WHATSAPP_DISPLAY = "016-921 4427";

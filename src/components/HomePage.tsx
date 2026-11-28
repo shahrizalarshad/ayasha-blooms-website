@@ -8,7 +8,6 @@ import {
   CATALOG_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
-  STUDIO_URL,
   WHATSAPP_DISPLAY,
   whatsappLink,
 } from "@/lib/site";
@@ -147,7 +146,6 @@ export async function HomePage({ lang }: { lang: Lang }) {
     { href: "#story", label: t.nav.story },
     { href: "#craft", label: t.nav.craft },
     { href: "#collections", label: t.nav.collections },
-    { href: "#studio", label: t.nav.studio },
     { href: "#visit", label: t.nav.visit },
   ];
 
@@ -265,9 +263,6 @@ export async function HomePage({ lang }: { lang: Lang }) {
                 <a href={CATALOG_URL} className="btn-plum group">
                   <span>{t.hero.primary}</span>
                   <Arrow />
-                </a>
-                <a href={STUDIO_URL} className="btn-line">
-                  {t.hero.secondary}
                 </a>
               </div>
 
@@ -433,62 +428,6 @@ export async function HomePage({ lang }: { lang: Lang }) {
           ) : null}
         </section>
 
-        {/* Interactive 3D Studio — Double-Framed Haute Atelier Band */}
-        <section id="studio" className="relative overflow-hidden bg-plum text-blush">
-          {/* Architectural inner double hairline border */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-3 border border-rose-soft/20 sm:inset-5"
-          />
-          <div
-            aria-hidden="true"
-            className="display pointer-events-none absolute -right-4 -bottom-14 text-[15rem] leading-none text-blush/[0.045] select-none sm:text-[21rem]"
-          >
-            3D
-          </div>
-
-          <div className="wrap relative grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
-            <div>
-              <p className="label text-rose-soft">{t.studio.eyebrow}</p>
-              <span aria-hidden="true" className="mt-3 block h-px w-8 bg-rose-soft/50" />
-              <h2 className="display mt-6 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
-                {t.studio.title}
-              </h2>
-              <p className="mt-6 max-w-lg text-[1.12rem] leading-relaxed text-blush/85">{t.studio.body}</p>
-              <a
-                href={STUDIO_URL}
-                className="label group mt-8 inline-flex h-12 items-center gap-3 bg-blush px-7 text-plum transition-colors hover:bg-paper"
-              >
-                <span>{t.studio.cta}</span>
-                <Arrow />
-              </a>
-            </div>
-
-            {/* Bespoke 3-step studio atelier specimen panel */}
-            <div className="border border-rose-soft/25 bg-plum-dark/45 p-6 sm:p-8">
-              <div className="flex items-center justify-between border-b border-rose-soft/20 pb-4">
-                <span className="label flex items-center gap-2.5 text-[10px] text-rose-soft">
-                  <span className="size-1.5 bg-rose-soft" aria-hidden="true" />
-                  {t.studio.badge}
-                </span>
-                <Bloom className="h-5 w-4 text-rose-soft/75" />
-              </div>
-
-              <ol className="divide-y divide-rose-soft/15">
-                {t.studio.steps.map((step) => (
-                  <li key={step.no} className="flex items-baseline gap-5 py-4 first:pt-5 last:pb-1">
-                    <span className="label text-[10px] text-rose-soft">{step.no}</span>
-                    <div>
-                      <p className="display text-2xl leading-tight text-blush">{step.label}</p>
-                      <p className="mt-1 text-[0.98rem] text-blush/70">{step.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
         {/* Occasions — Interactive High-Contrast Typographic Index */}
         <section className="wrap py-20 text-center sm:py-24">
           <p className="label text-muted">{t.occasions.eyebrow}</p>
@@ -610,7 +549,6 @@ export async function HomePage({ lang }: { lang: Lang }) {
             </div>
             <div className="label flex flex-wrap gap-x-6 gap-y-2 text-[10px] text-muted">
               <a href={CATALOG_URL} className="hover:text-plum">{t.nav.shop}</a>
-              <a href={STUDIO_URL} className="hover:text-plum">{t.nav.studio}</a>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="hover:text-plum">{t.contact.whatsapp}</a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-plum">Instagram</a>
               <a href={`${APP_URL}/login`} className="hover:text-plum">{t.footer.staff}</a>
