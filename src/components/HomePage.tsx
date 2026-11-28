@@ -103,7 +103,7 @@ export async function HomePage({ lang }: { lang: Lang }) {
   const home = lang === "ms" ? "/ms" : "/";
   const withImg = products.filter((p) => p.imageUrl);
   const pick = (slug: string) => withImg.find((p) => p.slug === slug) ?? null;
-  const heroProduct = pick("wild-flower-bouquet") ?? withImg[0] ?? null;
+  const heroProduct = pick("thumbelina-bouquet") ?? withImg[0] ?? null;
   const storyProduct = pick("petite-flower-box") ?? withImg[1] ?? null;
 
   // One tile per category, in catalogue order.
