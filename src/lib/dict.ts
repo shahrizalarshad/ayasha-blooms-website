@@ -22,6 +22,7 @@ const en = {
     langLabel: "Language",
     skip: "Skip to content",
     menu: "Menu",
+    close: "Close menu",
   },
   hero: {
     kicker: "Flower brick atelier · Bangi, Selangor",
@@ -32,6 +33,9 @@ const en = {
     secondary: "Design your own in 3D",
     tab: "Est. in Bangi",
     note: "Arranged by hand",
+    metaFrom: "From {price}",
+    metaLead: "Ready in {n} days",
+    metaPickup: "Bangi · Putrajaya",
   },
   marquee: ["Never wilts", "Hand-built", "Gift-ready", "Made to order", "Bangi · Putrajaya"],
   story: {
@@ -61,15 +65,26 @@ const en = {
     from: "From",
     signature: "Signature pieces",
     viewAll: "View the full catalogue",
+    viewItem: "View",
+    prev: "Previous pieces",
+    next: "Next pieces",
   },
   studio: {
     eyebrow: "Interactive 3D studio",
     title: "Can't find the one? Build it.",
     body: "Pick brick flowers, wrapper patterns, ribbons and bouquet styles, then turn it 360° before you order. We'll build exactly what you designed.",
     cta: "Open the 3D Studio",
+    badge: "Live 360° Preview",
+    steps: [
+      { no: "01", label: "Pick your blooms", detail: "Roses, orchids, sunflowers & foliage" },
+      { no: "02", label: "Style wrap & ribbon", detail: "Embossed paper & satin bows" },
+      { no: "03", label: "Spin 360° live", detail: "Inspect every angle before booking" },
+    ],
   },
   occasions: {
     eyebrow: "For every occasion",
+    hint: "Select an occasion to ask for a tailored bouquet",
+    waPrompt: "Hi Ayasha Blooms! I'm looking for a brick bouquet for {occasion}.",
     items: ["Birthdays", "Graduations", "Anniversaries", "Teachers' Day", "Mother's Day", "Get well soon", "Thank you", "Just because"],
   },
   visit: {
@@ -94,6 +109,7 @@ const en = {
     body: "Send us the occasion, a colour palette or a photo for inspiration. We usually reply within the day.",
     whatsapp: "WhatsApp",
     instagram: "Instagram",
+    location: "Bangi, Selangor",
     waMessage: "Hi Ayasha Blooms! I'd like to ask about a bouquet.",
   },
   footer: {
@@ -121,6 +137,7 @@ const ms: Dict = {
     langLabel: "Bahasa",
     skip: "Langkau ke kandungan",
     menu: "Menu",
+    close: "Tutup menu",
   },
   hero: {
     kicker: "Studio bunga bata · Bangi, Selangor",
@@ -131,6 +148,9 @@ const ms: Dict = {
     secondary: "Reka sendiri dalam 3D",
     tab: "Dari Bangi",
     note: "Disusun dengan tangan",
+    metaFrom: "Dari {price}",
+    metaLead: "Siap dalam {n} hari",
+    metaPickup: "Bangi · Putrajaya",
   },
   marquee: ["Tak layu", "Buatan tangan", "Sedia dihadiahkan", "Tempahan khas", "Bangi · Putrajaya"],
   story: {
@@ -160,15 +180,26 @@ const ms: Dict = {
     from: "Dari",
     signature: "Rekaan istimewa",
     viewAll: "Lihat katalog penuh",
+    viewItem: "Lihat",
+    prev: "Rekaan sebelumnya",
+    next: "Rekaan seterusnya",
   },
   studio: {
     eyebrow: "Studio 3D interaktif",
     title: "Tak jumpa yang sesuai? Bina sendiri.",
     body: "Pilih bunga bata, corak pembalut, reben dan gaya jambangan, kemudian pusing 360° sebelum menempah. Kami akan bina tepat seperti reka bentuk anda.",
     cta: "Buka Studio 3D",
+    badge: "Pratonton 360° Langsung",
+    steps: [
+      { no: "01", label: "Pilih bunga bata", detail: "Ros, orkid, bunga matahari & daun" },
+      { no: "02", label: "Pembalut & reben", detail: "Kertas timbul & reben satin" },
+      { no: "03", label: "Pusing 360° terus", detail: "Lihat setiap sudut sebelum tempah" },
+    ],
   },
   occasions: {
     eyebrow: "Untuk setiap majlis",
+    hint: "Pilih majlis untuk cadangan jambangan khas",
+    waPrompt: "Hai Ayasha Blooms! Saya sedang cari jambangan bunga bata untuk {occasion}.",
     items: ["Hari jadi", "Konvokesyen", "Ulang tahun", "Hari Guru", "Hari Ibu", "Semoga sembuh", "Terima kasih", "Saja-saja"],
   },
   visit: {
@@ -193,6 +224,7 @@ const ms: Dict = {
     body: "Beritahu kami majlisnya, palet warna atau gambar sebagai inspirasi. Kami biasanya balas pada hari yang sama.",
     whatsapp: "WhatsApp",
     instagram: "Instagram",
+    location: "Bangi, Selangor",
     waMessage: "Hai Ayasha Blooms! Saya nak tanya tentang jambangan.",
   },
   footer: {

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Ayasha Blooms brand tokens, taken from the original catalogue */
+/* Ayasha Blooms brand tokens — Haute Botanical Atelier */
 @theme {
   --font-sans: var(--font-jost), "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-cormorant), "Times New Roman", Georgia, serif;
@@ -12,6 +12,7 @@
   --color-plum: #7b2341;
   --color-plum-dark: #5e1931;
   --color-rose: #c77d8e;
+  --color-rose-ink: #9e4b63;
   --color-rose-soft: #e8c3cb;
   --color-ink: #3b2128;
   --color-muted: #7c5c63;
@@ -51,42 +52,72 @@
 
 @layer components {
   .btn-plum {
-    @apply label inline-flex h-12 items-center justify-center gap-3 bg-plum px-7 text-blush transition hover:bg-plum-dark;
+    @apply label inline-flex h-12 items-center justify-center gap-3 bg-plum px-7 text-blush transition-colors duration-200 hover:bg-plum-dark;
   }
   .btn-line {
-    @apply label inline-flex h-12 items-center justify-center gap-3 border border-plum/50 px-7 text-plum transition hover:border-plum hover:bg-plum hover:text-blush;
+    @apply label inline-flex h-12 items-center justify-center gap-3 border border-plum/45 bg-transparent px-7 text-plum transition-colors duration-200 hover:border-plum hover:bg-plum hover:text-blush;
   }
   .frame {
-    @apply border-[6px] border-paper shadow-[0_24px_50px_-20px_rgba(123,35,65,0.35)];
+    @apply border-[7px] border-paper shadow-[0_26px_54px_-22px_rgba(94,25,49,0.38)];
+  }
+  .photo-grade {
+    filter: sepia(0.05) saturate(0.98);
   }
   .wrap {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
   }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Tactile fine cotton-paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* Marquee band */
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 .marquee-track {
-  animation: marquee 32s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 /* Gentle reveal on scroll where supported */
 @supports (animation-timeline: view()) {
   @keyframes rise {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: none; }
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   .reveal {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 40%;
+    animation-range: entry 0% entry 35%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee-track, .reveal { animation: none !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .reveal {
+    animation: none !important;
+  }
 }
