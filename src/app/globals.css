@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Ayasha Blooms brand tokens (shared with app.ayashablooms.com) */
+@theme {
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --color-brand: #7d0a4f;
+  --color-brand-dark: #620a3f;
+  --color-brand-soft: #f6e7ef;
+  --color-blush: #ead2dc;
+  --color-sage: #2b5944;
+  --color-sage-soft: #e8f1ec;
+  --color-canvas: #faf7f4;
+  --color-cream: #f4ece4;
+  --color-surface: #ffffff;
+  --color-line: #ebe4de;
+  --color-ink: #1f1a1d;
+  --color-muted: #5f5459;
+  --color-faint: #756a6f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-variant-numeric: lining-nums;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-white shadow-sm shadow-brand/25 transition hover:bg-brand-dark active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-brand/25 bg-surface/70 px-6 text-[15px] font-medium text-brand transition hover:border-brand/50 hover:bg-surface active:scale-[0.98];
+  }
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.16em] text-brand uppercase;
+  }
+  .h2 {
+    @apply font-serif text-[2.1rem] leading-[1.08] font-semibold text-ink sm:text-5xl;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+}
