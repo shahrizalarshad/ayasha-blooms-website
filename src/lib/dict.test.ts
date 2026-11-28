@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dict, fill } from "./dict";
-import { summarize, formatRM } from "./products";
+import { extractFacts, formatRM, spineWord, summarize } from "./products";
 
 function shape(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(shape);
@@ -22,8 +22,22 @@ describe("products helpers", () => {
     expect(summarize("Roses and more.\r\n\r\nStyle: Wrapped")).toBe("Roses and more.");
     expect(summarize(null)).toBe("");
   });
+  it("extractFacts parses key-value spec lines", () => {
+    expect(extractFacts("Intro.\r\n\r\nStyle: Wrapped bouquet\r\nWrap: Navy paper")).toEqual([
+      { label: "Style", value: "Wrapped bouquet" },
+      { label: "Wrap", value: "Navy paper" },
+    ]);
+    expect(extractFacts("Intro only")).toEqual([]);
+  });
+  it("spineWord produces concise vertical poster band labels", () => {
+    expect(spineWord("Flower Bouquet")).toBe("FLOWER");
+    expect(spineWord("Wild Flower Bouquet")).toBe("WILDFLOWER");
+    expect(spineWord("Thumbelina Bouquet")).toBe("THUMBELINA");
+    expect(spineWord("Petite Flower Box")).toBe("PETITE");
+    expect(spineWord("Rose Bouquet")).toBe("ROSE");
+  });
   it("formatRM", () => {
-    expect(formatRM(100)).toBe("RM100");
-    expect(formatRM(99.5)).toBe("RM99.50");
+    expect(formatRM(100)).toBe("RM 100");
+    expect(formatRM(99.5)).toBe("RM 99.50");
   });
 });

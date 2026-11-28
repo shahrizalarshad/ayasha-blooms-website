@@ -5,12 +5,16 @@
  * managed in one place: the staff Products page of app.ayashablooms.com.
  */
 
+export type ProductFact = { label: string; value: string };
+
 export type SiteProduct = {
   slug: string;
   name: string;
+  band: string;
   price: number;
   priceFrom: boolean;
   summary: string;
+  facts: ProductFact[];
   imageUrl: string | null;
   category: string | null;
 };
@@ -42,6 +46,36 @@ export function summarize(description: string | null): string {
   return description.replace(/\r\n/g, "\n").split(/\n\s*\n/)[0].trim();
 }
 
+/** Extracts "Key: Value" spec lines after the first paragraph of a product description. */
+export function extractFacts(description: string | null): ProductFact[] {
+  if (!description) return [];
+  const parts = description.replace(/\r\n/g, "\n").split(/\n\s*\n/).slice(1);
+  if (!parts.length) return [];
+  const facts: ProductFact[] = [];
+  for (const line of parts.join("\n").split("\n")) {
+    const idx = line.indexOf(":");
+    if (idx <= 0) continue;
+    const label = line.slice(0, idx).trim();
+    const value = line.slice(idx + 1).trim();
+    if (label && value) facts.push({ label, value });
+  }
+  return facts;
+}
+
+/** Derives a concise vertical wine spine label (matching the botanical specimen poster lookbook). */
+export function spineWord(name: string): string {
+  const clean = name.trim();
+  const lower = clean.toLowerCase();
+  if (lower.includes("wild flower")) return "WILDFLOWER";
+  if (lower.includes("thumbelina")) return "THUMBELINA";
+  if (lower.includes("petite")) return "PETITE";
+  const stripped = clean
+    .replace(/\b(flower\s+box|bouquet|box)\b/gi, "")
+    .trim();
+  const word = (stripped || clean.split(/\s+/)[0] || "BLOOMS").replace(/\s+/g, "");
+  return word.toUpperCase().slice(0, 12);
+}
+
 export function imageUrl(base: string, path: string | null): string | null {
   if (!path) return null;
   return `${base}/storage/v1/object/public/produk/${path.split("/").map(encodeURIComponent).join("/")}`;
@@ -71,9 +105,11 @@ export async function getProducts(): Promise<SiteProduct[]> {
   return rows.map((r) => ({
     slug: r.slug,
     name: r.name,
+    band: spineWord(r.name),
     price: Number(r.price),
     priceFrom: r.price_from,
     summary: summarize(r.description),
+    facts: extractFacts(r.description),
     imageUrl: imageUrl(cfg.url, r.image_path),
     category: r.product_categories?.name ?? null,
   }));
@@ -89,5 +125,5 @@ export async function getSettings(): Promise<SiteSettings> {
 }
 
 export function formatRM(n: number): string {
-  return `RM${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
+  return `RM ${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
 }
