@@ -187,9 +187,30 @@ export async function HomePage({ lang }: { lang: Lang }) {
       {/* Crisp Opaque Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-line/85 bg-blush/[0.97] backdrop-blur-md">
         <div className="wrap flex h-16 items-center justify-between gap-6 sm:h-[76px]">
-          <a href={home} className="flex flex-col leading-none" aria-label="Ayasha Blooms">
-            <span className="display text-[1.55rem] tracking-[0.18em] text-plum uppercase sm:text-[1.75rem]">Ayasha</span>
-            <span className="label mt-0.5 text-[9px] tracking-[0.5em] text-muted">Blooms</span>
+          <a href={home} className="group flex items-center gap-2.5 leading-none" aria-label="Ayasha Blooms">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-mark.svg"
+              alt=""
+              aria-hidden="true"
+              className="size-9 shrink-0 drop-shadow-[0_2px_4px_rgba(123,35,65,0.18)] transition-transform duration-300 group-hover:rotate-12 sm:size-10"
+            />
+            <span className="flex flex-col items-start leading-none">
+              <span className="display text-[1.6rem] leading-none font-semibold tracking-[0.02em] text-plum sm:text-[1.75rem]">
+                Ayasha
+              </span>
+              <span className="mt-1 inline-flex flex-col items-center leading-none">
+                <span className="flex gap-[5px]" aria-hidden="true">
+                  <span className="block h-[2px] w-[6px] rounded-t-[1px] bg-[#E5B74B]" />
+                  <span className="block h-[2px] w-[6px] rounded-t-[1px] bg-[#E5B74B]" />
+                  <span className="block h-[2px] w-[6px] rounded-t-[1px] bg-[#E5B74B]" />
+                  <span className="block h-[2px] w-[6px] rounded-t-[1px] bg-[#E5B74B]" />
+                </span>
+                <span className="rounded-[2px] bg-gradient-to-b from-[#F0C866] to-[#DDA93A] px-2 py-[2px] font-sans text-[8px] font-bold tracking-[0.28em] text-[#611237] uppercase">
+                  Blooms
+                </span>
+              </span>
+            </span>
           </a>
           <nav aria-label="Main" className="label hidden items-center gap-7 text-[10.5px] text-ink lg:flex">
             {navLinks.map((l) => (
@@ -323,7 +344,19 @@ export async function HomePage({ lang }: { lang: Lang }) {
               <span aria-hidden="true" className="text-rose">”</span>
             </blockquote>
             <p className="mt-7 max-w-xl text-[1.1rem] leading-relaxed text-ink/82">{t.story.body}</p>
-            <p className="label mt-7 text-plum">— {t.story.sign}</p>
+            <div className="mt-7 flex items-center gap-4">
+              <Image
+                src="/brand/mascot-seal.png"
+                alt="Ayasha Blooms mascot seal"
+                width={56}
+                height={56}
+                className="size-14 shrink-0 rounded-full drop-shadow-[0_6px_14px_rgba(94,25,49,0.2)]"
+              />
+              <div>
+                <p className="label text-plum">— {t.story.sign}</p>
+                <p className="display mt-0.5 text-base text-muted italic">{t.footer.tagline}</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -570,7 +603,11 @@ export async function HomePage({ lang }: { lang: Lang }) {
       <footer className="overflow-hidden border-t border-line bg-blush-deep/60">
         <div className="wrap pt-14 pb-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="display text-2xl text-plum italic">{t.footer.tagline}</p>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/logo-mark.svg" alt="" aria-hidden="true" className="size-8 shrink-0" />
+              <p className="display text-2xl text-plum italic">{t.footer.tagline}</p>
+            </div>
             <div className="label flex flex-wrap gap-x-6 gap-y-2 text-[10px] text-muted">
               <a href={CATALOG_URL} className="hover:text-plum">{t.nav.shop}</a>
               <a href={STUDIO_URL} className="hover:text-plum">{t.nav.studio}</a>
@@ -589,6 +626,8 @@ export async function HomePage({ lang }: { lang: Lang }) {
             © {new Date().getFullYear()} Ayasha Blooms · Bangi, Selangor · {t.footer.rights}
           </p>
         </div>
+        {/* Signature Variasi 4 botanical brick-green trim */}
+        <div aria-hidden="true" className="h-1.5 w-full bg-[#3E7B58]" />
       </footer>
     </>
   );

@@ -82,9 +82,15 @@ export function MobileMenu({
 
             {/* Top bar */}
             <div className="relative flex h-16 items-center justify-between border-b border-rose-soft/15 px-6">
-              <div className="flex flex-col leading-none">
-                <span className="display text-[1.45rem] tracking-[0.18em] text-blush uppercase">Ayasha</span>
-                <span className="label mt-0.5 text-[8.5px] tracking-[0.5em] text-rose-soft/80">Blooms</span>
+              <div className="flex items-center gap-2.5 leading-none">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/logo-mark.svg" alt="" aria-hidden="true" className="size-8 shrink-0" />
+                <div className="flex flex-col leading-none">
+                  <span className="display text-[1.4rem] tracking-[0.04em] text-blush">Ayasha</span>
+                  <span className="mt-0.5 inline-block rounded-[2px] bg-[#E5B74B] px-1.5 py-[1.5px] font-sans text-[8px] font-bold tracking-[0.28em] text-[#611237] uppercase">
+                    Blooms
+                  </span>
+                </div>
               </div>
               <div className="flex items-center gap-4">
                 <div className="label flex items-center gap-2 text-[10px]">
@@ -154,8 +160,17 @@ export function MobileMenu({
             </nav>
 
             {/* Studio colophon */}
-            <div className="relative flex items-center justify-between border-t border-rose-soft/15 px-8 py-5 text-[10px]">
-              <span className="label text-[10px] text-rose-soft/75">{locationLabel}</span>
+            <div className="relative flex items-center justify-between border-t border-rose-soft/15 px-8 py-4 text-[10px]">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/mascot-seal.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="size-9 shrink-0 rounded-full drop-shadow-sm"
+                />
+                <span className="label text-[10px] text-rose-soft/80">{locationLabel}</span>
+              </div>
               <a
                 href={instagramHref}
                 target="_blank"

@@ -8,7 +8,7 @@ export function fill(text: string, vars: Record<string, string | number>): strin
 
 const en = {
   meta: {
-    title: "Ayasha Blooms · Flowers in their finest form",
+    title: "Ayasha Blooms · Flowers that bloom forever",
     description:
       "Ayasha Blooms builds flower brick bouquets and flower boxes by hand in Bangi, Selangor. Gifts that never wilt, for birthdays, graduations, anniversaries and the days in between.",
   },
@@ -113,7 +113,7 @@ const en = {
     waMessage: "Hi Ayasha Blooms! I'd like to ask about a bouquet.",
   },
   footer: {
-    tagline: "Flowers in their finest form.",
+    tagline: "Flowers that bloom forever.",
     staff: "Staff login",
     rights: "All rights reserved.",
   },
@@ -123,7 +123,7 @@ export type Dict = typeof en;
 
 const ms: Dict = {
   meta: {
-    title: "Ayasha Blooms · Bunga dalam bentuk terindah",
+    title: "Ayasha Blooms · Bunga yang mekar selamanya",
     description:
       "Ayasha Blooms membina jambangan dan kotak bunga bata dengan tangan di Bangi, Selangor. Hadiah yang tak layu, untuk hari jadi, konvokesyen, ulang tahun dan setiap hari istimewa.",
   },
@@ -228,7 +228,7 @@ const ms: Dict = {
     waMessage: "Hai Ayasha Blooms! Saya nak tanya tentang jambangan.",
   },
   footer: {
-    tagline: "Bunga dalam bentuk terindah.",
+    tagline: "Bunga yang mekar selamanya.",
     staff: "Log masuk staf",
     rights: "Hak cipta terpelihara.",
   },
