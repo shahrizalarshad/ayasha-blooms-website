@@ -27,3 +27,16 @@ describe("products helpers", () => {
     expect(formatRM(99.5)).toBe("RM99.50");
   });
 });
+
+describe("structured data", () => {
+  it("describes the business as a Florist with an offer per product", async () => {
+    const { buildStructuredData } = await import("./structuredData");
+    const data = buildStructuredData("ms", [
+      { slug: "a", name: "Rose", price: 120, priceFrom: false, summary: "", imageUrl: null, category: null, categoryId: null },
+    ]);
+    const florist = data["@graph"][0] as Record<string, unknown> & { hasOfferCatalog: { itemListElement: unknown[] } };
+    expect(florist["@type"]).toBe("Florist");
+    expect(florist.hasOfferCatalog.itemListElement).toHaveLength(1);
+    expect(data["@graph"][2]).toMatchObject({ url: "https://ayashablooms.com/ms", inLanguage: "ms" });
+  });
+});
