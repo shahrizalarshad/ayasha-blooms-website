@@ -1,7 +1,13 @@
 import { HomePage } from "@/components/HomePage";
+import { StructuredData } from "@/components/StructuredData";
 
 export const revalidate = 600;
 
 export default function Page() {
-  return <HomePage lang="ms" />;
+  return (
+    <>
+      <StructuredData lang="ms" />
+      <HomePage lang="ms" />
+    </>
+  );
 }
