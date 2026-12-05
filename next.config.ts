@@ -10,9 +10,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/bm", destination: "/ms", permanent: true },
-      { source: "/catalog", destination: "https://app.ayashablooms.com/catalog", permanent: false },
-      { source: "/catalog/:path*", destination: "https://app.ayashablooms.com/catalog/:path*", permanent: false },
-      { source: "/katalog", destination: "https://app.ayashablooms.com/catalog", permanent: false },
     ];
   },
 };
