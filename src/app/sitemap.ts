@@ -8,5 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1, alternates: { languages } },
     { url: `${SITE_URL}/ms`, lastModified, changeFrequency: "weekly", priority: 0.9, alternates: { languages } },
+    { url: `${SITE_URL}/catalog`, lastModified, changeFrequency: "daily", priority: 0.9 },
   ];
 }
