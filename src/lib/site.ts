@@ -1,7 +1,7 @@
 /** Fixed business facts shared by every page. */
-export const APP_URL = "https://app.ayashablooms.com";
-export const CATALOG_URL = `${APP_URL}/catalog`;
 export const SITE_URL = "https://ayashablooms.com";
+/** Customer catalogue: served on this domain, proxied from the ops app (see middleware.ts). */
+export const CATALOG_URL = "/catalog";
 
 export const WHATSAPP_DISPLAY = "016-921 4427";
 export const WHATSAPP_NUMBER = "60169214427";

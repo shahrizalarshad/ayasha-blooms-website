@@ -35,6 +35,7 @@ export function buildStructuredData(lang: Lang, products: SiteProduct[]) {
             name: lang === "ms" ? "Jambangan bunga bata" : "Flower brick bouquets",
             itemListElement: products.map((p) => ({
               "@type": "Offer",
+              url: `${SITE_URL}/catalog/${p.slug}`,
               price: p.price,
               priceCurrency: "MYR",
               itemOffered: {
