@@ -2,7 +2,7 @@ import Image from "next/image";
 import { MobileMenu } from "@/components/MobileMenu";
 import { SignatureRail } from "@/components/SignatureRail";
 import { dict, fill, type Lang } from "@/lib/dict";
-import { formatRM, getProducts, getSettings, type SiteProduct } from "@/lib/products";
+import { formatRM, getHoliday, getProducts, getSettings, type SiteProduct } from "@/lib/products";
 import {
   CATALOG_URL,
   INSTAGRAM_HANDLE,
@@ -109,7 +109,12 @@ function SectionHead({ eyebrow, title, align = "left" }: { eyebrow: string; titl
 
 export async function HomePage({ lang }: { lang: Lang }) {
   const t = dict[lang];
-  const [products, settings] = await Promise.all([getProducts(), getSettings()]);
+  const [products, settings, holiday] = await Promise.all([getProducts(), getSettings(), getHoliday(lang)]);
+  const reopenText = holiday.reopen
+    ? new Intl.DateTimeFormat(lang === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+        new Date(`${holiday.reopen}T00:00:00Z`),
+      )
+    : null;
   const minPrice = products.length ? Math.min(...products.map((p) => p.price)) : 100;
   const vars = { n: settings.leadDays, p: settings.depositPercent, price: formatRM(minPrice) };
   const wa = whatsappLink(t.contact.waMessage);
@@ -180,6 +185,14 @@ export async function HomePage({ lang }: { lang: Lang }) {
       >
         {t.nav.skip}
       </a>
+
+      {holiday.active ? (
+        <div role="status" className="bg-plum px-4 py-2.5 text-center text-sm text-blush">
+          <span className="label mr-2 text-[10px]">{t.holiday.label}</span>
+          {holiday.message ?? t.holiday.text}
+          {reopenText ? <> {fill(t.holiday.reopen, { d: reopenText })}</> : null}
+        </div>
+      ) : null}
 
       {/* Crisp Opaque Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-line/85 bg-blush/[0.97] backdrop-blur-md">
