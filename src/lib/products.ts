@@ -93,3 +93,38 @@ export async function getSettings(): Promise<SiteSettings> {
 export function formatRM(n: number): string {
   return `RM${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
 }
+
+export type SiteHoliday = { active: boolean; reopen: string | null; message: string | null };
+
+/** Today's date in Malaysia (YYYY-MM-DD). */
+export function todayMY(now: Date = new Date()): string {
+  return new Date(now.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+type HolidayRow = {
+  holiday_mode: boolean;
+  holiday_start: string | null;
+  holiday_end: string | null;
+  holiday_message_en: string | null;
+  holiday_message_ms: string | null;
+};
+
+/**
+ * Mod Cuti, set by staff in the ops app (Settings). Same rule as the ops catalogue:
+ * active when on and today is on/after holiday_start and before holiday_end (reopen day).
+ */
+export function holidayFrom(row: HolidayRow | null | undefined, today: string, lang: "en" | "ms"): SiteHoliday {
+  if (!row || !row.holiday_mode) return { active: false, reopen: null, message: null };
+  const reopen = row.holiday_end || null;
+  const active = (!row.holiday_start || today >= row.holiday_start) && (!reopen || today < reopen);
+  const raw = lang === "ms" ? row.holiday_message_ms || row.holiday_message_en : row.holiday_message_en || row.holiday_message_ms;
+  return { active, reopen, message: raw?.trim() || null };
+}
+
+/** Separate request so the site keeps working before the holiday columns exist. */
+export async function getHoliday(lang: "en" | "ms"): Promise<SiteHoliday> {
+  const rows = await rest<HolidayRow[]>(
+    "shop_settings?select=holiday_mode,holiday_start,holiday_end,holiday_message_en,holiday_message_ms&id=eq.1",
+  );
+  return holidayFrom(rows?.[0], todayMY(), lang);
+}

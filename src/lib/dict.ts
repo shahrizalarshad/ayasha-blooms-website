@@ -89,6 +89,11 @@ const en = {
       { q: "Can I track my order?", a: "Yes. After ordering in the catalogue you get a link that shows your order status." },
     ],
   },
+  holiday: {
+    label: "On holiday",
+    text: "We're taking a short break and the catalogue is closed for now.",
+    reopen: "We reopen on {d}.",
+  },
   contact: {
     eyebrow: "Say hello",
     title: "Let's make something they'll keep.",
@@ -188,6 +193,11 @@ const ms: Dict = {
       { q: "Boleh ubah warna atau letak nama?", a: "Boleh. WhatsApp kami warna, tema atau majlis anda dan kami akan cadangkan sesuatu." },
       { q: "Boleh jejak tempahan?", a: "Boleh. Selepas menempah di katalog, anda dapat pautan yang menunjukkan status tempahan." },
     ],
+  },
+  holiday: {
+    label: "Kedai bercuti",
+    text: "Kami berehat sebentar dan katalog ditutup buat sementara.",
+    reopen: "Kami buka semula pada {d}.",
   },
   contact: {
     eyebrow: "Hubungi kami",
